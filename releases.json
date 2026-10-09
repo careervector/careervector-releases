@@ -3,7 +3,7 @@
   "products": {
     "careervector": {
       "version": "0.0.1",
-      "source_revision": "f6789a13b05008894a43167c2b6c94e68235a0b1",
+      "source_revision": "b176f00174197daacb5822cb0a7e1a79da508a95",
       "package_revision": 1,
       "artifacts": {
         "x86_64-linux": {
@@ -25,7 +25,7 @@
     },
     "careervector-tui": {
       "version": "0.1.0-alpha.10",
-      "source_revision": "7ac83948549702b1905014aea5986336b76bf2fa",
+      "source_revision": "07b446e06f54158d3c0655ae6f9d1f1e8c2b4c3d",
       "package_revision": 1,
       "artifacts": {
         "x86_64-linux": {
