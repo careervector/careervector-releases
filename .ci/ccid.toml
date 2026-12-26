@@ -6,7 +6,8 @@ project = "careervector-releases"
 [checks.verify]
 kind = "commands"
 commands = [["bash", ".ci/verify.sh"]]
-cache_tools = [["rustc", "-vV"], ["cargo", "--version"], ["rustup", "run", "nightly", "rustc", "-vV"], ["rustup", "run", "nightly", "cargo", "llvm-cov", "--version"]]
+# .ci/verify.sh runs nix and nothing else, so nix is the one tool its verdict is keyed on; the job provisions no Rust toolchain.
+cache_tools = [["nix", "--version"]]
 cache_outputs = []
 
 [render]
@@ -16,4 +17,7 @@ scheduler = "forgejo"
 runs_on = "linux"
 checks = ["verify"]
 workflow = "ci"
-command = ["bash", ".ci/run-cached.sh"]
+command = ["ccid:run-declared-checks"]
+
+# Job runtime (ccid docs/job-runtime.md): moon and proto, and the ARTIFACT_ROOT that .ci/verify.sh requires.
+[runtime]
